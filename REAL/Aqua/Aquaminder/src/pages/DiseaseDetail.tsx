@@ -163,15 +163,15 @@ const DiseaseDetail = () => {
     setSelectedAkuarium(null);
     // Notify managers after successful addition
     try {
+      const { data: { session } } = await supabase.auth.getSession();
       await fetch('/api/notifyManagers', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token}` },
         body: JSON.stringify({
           akuarium_id: selectedAkuarium,
           penyakit_id,
           jumlah_ikan_sakit: jumlahTambah,
           disease_name: disease?.nama_penyakit || penyakit_id,
-          added_by: userName || '-',
         }),
       });
     } catch (e) {

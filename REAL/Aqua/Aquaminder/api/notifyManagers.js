@@ -13,12 +13,26 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+const escapeHtml = (value) =>
+  String(value ?? '-').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
-  const { akuarium_id, penyakit_id, jumlah_ikan_sakit, disease_name, added_by } = req.body;
+  const { akuarium_id, penyakit_id, jumlah_ikan_sakit, disease_name } = req.body || {};
   try {
+    const token = req.headers.authorization?.match(/^Bearer (.+)$/i)?.[1];
+    const { data: { user: caller } } = token ? await supabase.auth.getUser(token) : { data: {} };
+    if (!caller) {
+      return res.status(401).json({ error: 'Not authenticated' });
+    }
+    // The name comes from the database, so a caller cannot sign as someone else
+    const { data: profile } = await supabase.from('users').select('username').eq('user_id', caller.id).single();
+    if (!profile) {
+      return res.status(403).json({ error: 'Unknown user' });
+    }
+
     const { data: managers, error } = await supabase
       .from('users')
       .select('user_id, username')
@@ -40,10 +54,10 @@ export default async function handler(req, res) {
       return res.status(500).json({ error: 'Failed to read notify-managers.html', details: String(e) });
     }
     templateHtml = templateHtml
-      .replace(/\{\{diseaseName\}\}/g, disease_name || penyakit_id)
-      .replace(/\{\{akuariumId\}\}/g, akuarium_id)
-      .replace(/\{\{jumlahIkanSakit\}\}/g, jumlah_ikan_sakit)
-      .replace(/\{\{addedBy\}\}/g, added_by || '-');
+      .replace(/\{\{diseaseName\}\}/g, () => escapeHtml(disease_name || penyakit_id))
+      .replace(/\{\{akuariumId\}\}/g, () => escapeHtml(akuarium_id))
+      .replace(/\{\{jumlahIkanSakit\}\}/g, () => escapeHtml(jumlah_ikan_sakit))
+      .replace(/\{\{addedBy\}\}/g, () => escapeHtml(profile.username));
     const subject = 'Aquaminder: Penykakit ditambahkan ke Aquarium';
     for (const manager of managers) {
       let email = null;
