@@ -1,6 +1,6 @@
 # Aquaminder
 
-![Aquaminder: shared aquarium care with email reminders](docs/cover.jpg)
+![Aquaminder: aquarium care schedule with email reminders](docs/cover.jpg)
 
 A web app for teams that look after aquariums: a shared care schedule, fish disease records for each aquarium, email reminders, and user management for managers.
 
