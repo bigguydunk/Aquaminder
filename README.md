@@ -1,5 +1,7 @@
 # Aquaminder
 
+![Aquaminder: shared aquarium care with email reminders](docs/cover.jpg)
+
 A web app for teams that look after aquariums: a shared care schedule, fish disease records for each aquarium, email reminders, and user management for managers.
 
 **Status:** the online demo at aquaminder.vercel.app is offline. Its free Supabase database has been paused since June 2025, so login no longer works there. To run the app, connect it to your own Supabase project.
