@@ -25,6 +25,20 @@ export default async function handler(req, res) {
   }
 
   try {
+    const token = req.headers.authorization?.match(/^Bearer (.+)$/i)?.[1];
+    const { data: { user: caller } } = token ? await supabase.auth.getUser(token) : { data: {} };
+    if (!caller) {
+      res.status(401).json({ error: 'Not authenticated' });
+      return;
+    }
+
+    const { data: profile } = await supabase.from('users').select('role').eq('user_id', caller.id).single();
+    // 2 = Manager, the only role UserMenu.tsx shows the delete button to
+    if (profile?.role !== 2) {
+      res.status(403).json({ error: 'Only managers can delete users' });
+      return;
+    }
+
     const { error } = await supabase.auth.admin.deleteUser(user_id);
     if (error) {
       console.error('Supabase Auth error:', error);
