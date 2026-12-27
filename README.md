@@ -1,4 +1,12 @@
-## Aquaminder
+# Aquaminder
+
+A web app for teams that look after aquariums: a shared care schedule, fish disease records for each aquarium, email reminders, and user management for managers.
+
+**Live app:** [aquaminder.vercel.app](https://aquaminder.vercel.app)
+
+---
+
+## Tentang Aplikasi
 Aquaminder adalah aplikasi web yang dirancang untuk membantu pengguna dalam manajemen perikanan, mulai dari penjadwalan hingga pengingat aktivitas penting. Selain itu, Aquaminder memudahkan pencarian informasi penyakit pada ikan dan memungkinkan pengguna menambahkannya ke akuarium untuk memantau serta menginformasikan adanya penyakit secara efisien.
 
 ---
@@ -67,8 +75,8 @@ Semua fitur yang ditunjukkan sudah ada dan terintegrasi.
 
 1. **Clone this repository:**
    ```bash
-   git clone https://github.com/your-username/Aquaminder2.git
-   cd Aquaminder2/REAL/Aqua/Aquaminder
+   git clone https://github.com/bigguydunk/Aquaminder.git
+   cd Aquaminder/REAL/Aqua/Aquaminder
    ```
 
 2. **Install dependencies:**
@@ -114,4 +122,4 @@ This project is licensed under the MIT License.
 ---
 
 ## Link
-### [https://aquaminder.live](https://aquaminder.live)
+### [https://aquaminder.vercel.app](https://aquaminder.vercel.app)
